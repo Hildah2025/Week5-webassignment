@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple personal webpage project with HTML, CSS, and JavaScript DOM." />
+  <title>My Simple Project with DOM</title>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1 id="main-title">🌐 My Simple Project</h1>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main content -->
+  <main>
+    <section id="about">
+      <h2>About Me</h2>
+      <p id="demo">Hello! This text will be changed by JavaScript. 🚀</p>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <article>
+        <h3>Project 1: Simple HTML Page</h3>
+        <p>This is a beginner-friendly project using only HTML.</p>
+      </article>
+      <article>
+        <h3>Project 2: Future Plans</h3>
+        <p>I will add CSS and JavaScript to make my site interactive and stylish.</p>
+      </article>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <form>
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required />
+
+        <button type="button" id="greet-btn">Click to Greet</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 My Simple Project. All rights reserved.</p>
+  </footer>
+
+  <!-- Link to JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
+// Part 1: Variables & conditionals
+let userName = "Hildah";
+const userAge = 20;
+let isLoggedIn = true;
+
+if (userAge >= 18 && isLoggedIn) {
+  console.log(`${userName} is an adult and logged in ✅`);
+} else {
+  console.log(`${userName} is either not logged in or under 18 ❌`);
+}
+
+// Part 2: Functions
+function greetUser(name) {
+  return `Hello, ${name}! Welcome to the site 👋`;
+}
+
+function squareNumber(num) {
+  return num * num;
+}
+
+// Part 3: Loops
+for (let i = 1; i <= 3; i++) {
+  console.log(`For loop count: ${i}`);
+}
+
+let count = 1;
+while (count <= 3) {
+  console.log(`While loop count: ${count}`);
+  count++;
+}
+
+// Part 4: DOM Interactions
+// Change text content
+document.getElementById("demo").textContent = "🎉 This text was changed by JavaScript!";
+
+// Change style
+document.querySelector("#main-title").style.color = "blue";
+
+// Add new element
+let newPara = document.createElement("p");
+newPara.textContent = "✅ This paragraph was added dynamically with JS!";
+document.body.appendChild(newPara);
+
+// Add button functionality
+document.getElementById("greet-btn").addEventListener("click", function () {
+  alert(greetUser(userName));
+});
+
